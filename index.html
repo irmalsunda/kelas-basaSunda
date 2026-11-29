@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="su">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Kelas Basa Sunda</title>
+  <style>
+    :root{
+      --forest:#173f36; --forest-2:#24594b; --sage:#dce9dc;
+      --sage-2:#edf4eb; --cream:#fbf8ef; --paper:#fffdf8;
+      --gold:#c99d54; --ink:#26352f; --muted:#718078;
+      --line:#e5e9df; --rose:#f3e4dc; --sky:#e3edf0;
+      --shadow:0 14px 40px rgba(29,57,46,.09);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    .shell{min-height:100vh}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);background:rgba(255,253,248,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--forest);text-decoration:none}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--forest);display:grid;place-items:center;color:#f8edcf;font-size:22px;box-shadow:0 5px 14px #173f3628}
+    .brand-photo{display:block;object-fit:cover;object-position:center 17%;padding:0;background:var(--forest);border:2px solid #ffffff;box-shadow:0 5px 14px #173f3628}
+    .brand-name{font-weight:800;letter-spacing:.01em;font-size:16px}
+    .brand-sub{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:2px}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:white;color:var(--forest);font-size:12px;font-weight:700}
+    .menu-toggle{display:none;border:0;background:var(--sage-2);color:var(--forest);border-radius:12px;padding:10px 12px;font-size:20px}
+    .layout{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 72px)}
+    .sidebar{padding:28px 18px 30px 28px;border-right:1px solid var(--line);background:#f8f7ee}
+    .side-label{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#89968d;font-weight:800;padding:0 12px;margin:10px 0 12px}
+    .nav{display:grid;gap:6px}
+    .nav-btn{border:0;background:transparent;color:#617168;text-align:left;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650;transition:.2s}
+    .nav-btn:hover{background:#edf2e9;color:var(--forest)}
+    .nav-btn.active{background:var(--forest);color:#fffdf4;box-shadow:0 7px 18px #173f3620}
+    .nav-icon{width:23px;text-align:center;font-size:16px}
+    .side-note{margin:34px 5px 0;padding:17px;border-radius:18px;background:var(--sage-2);border:1px solid #dfe9dc}
+    .side-note strong{display:block;color:var(--forest);font-size:12px;margin-bottom:6px}
+    .side-note p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+    main{padding:34px clamp(18px,4vw,54px) 60px;min-width:0}
+    .page{display:none;animation:fade .3s ease}
+    .page.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--forest-2);font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.035em;color:var(--forest);font-weight:600;margin:14px 0}
+    h2{font-family:Georgia,"Times New Roman",serif;color:var(--forest);font-size:clamp(25px,3vw,34px);font-weight:600;margin:10px 0}
+    h3{color:var(--forest);font-size:15px;margin-bottom:8px}
+    .lead{color:#69786f;line-height:1.75;font-size:14px;max-width:650px}
+    .hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(26px,5vw,54px);background:linear-gradient(115deg,#e5eee1 0%,#f4efdf 62%,#f1e3d7 100%);min-height:300px;display:flex;align-items:center;box-shadow:var(--shadow)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff8a;border-radius:50%;pointer-events:none}
+    .hero:before{width:330px;height:330px;right:-70px;top:-150px}
+    .hero:after{width:250px;height:250px;right:15px;top:-105px}
+    .hero-copy{position:relative;z-index:1;max-width:650px}
+    .hero h1{max-width:600px}
+    .hero .lead{max-width:530px}
+    .hero-art{position:absolute;right:6%;bottom:-18px;font-size:clamp(100px,18vw,190px);opacity:.16;filter:grayscale(.2);transform:rotate(-8deg)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+    .btn{border:0;border-radius:999px;padding:12px 18px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:.2s}
+    .btn-primary{background:var(--forest);color:#fffdf4}
+    .btn-primary:hover{background:var(--forest-2);transform:translateY(-1px)}
+    .btn-light{background:#ffffffb8;color:var(--forest);border:1px solid #ffffff}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:38px 0 17px}
+    .section-head p{font-size:12px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 20px #233b2d08}
+    .card-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:21px;margin-bottom:16px}
+    .tone-green{background:var(--sage-2)}.tone-gold{background:#f6eedc}.tone-rose{background:var(--rose)}.tone-blue{background:var(--sky)}
+    .card p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+    .card-link{display:inline-block;margin-top:15px;color:var(--forest-2);font-size:11px;font-weight:800;text-decoration:none}
+    .welcome-strip{margin-top:18px;padding:19px 22px;background:var(--forest);color:#f8f4e8;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .welcome-strip strong{font-family:Georgia,serif;font-size:20px;font-weight:500}
+    .welcome-strip span{font-size:11px;color:#d5e0d5}
+    .welcome-strip .ornament{font-size:30px;opacity:.75}
+    .content-panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);margin-top:22px}
+    .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .info-list{display:grid;gap:11px;margin-top:18px}
+    .info-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+    .info-row:last-child{border-bottom:0}
+    .info-row b{font-size:12px;color:var(--forest)}
+    .info-row p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+    .class-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+    .tab{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800}
+    .tab.active{background:var(--forest);border-color:var(--forest);color:white}
+    .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .lesson{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fffefa}
+    .lesson-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+    .lesson-number{font-size:10px;color:#9b8b68;font-weight:800;letter-spacing:.1em}
+    .tag{font-size:9px;padding:5px 8px;border-radius:999px;background:var(--sage-2);color:var(--forest-2);font-weight:800}
+    .lesson p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+    .lesson a{display:inline-block;margin-top:12px;font-size:11px;color:var(--forest-2);font-weight:800;text-decoration:none}
+    .empty-note{padding:20px;border-radius:16px;background:#f7f5eb;color:var(--muted);font-size:12px;line-height:1.7}
+    .task-card{display:flex;gap:14px;align-items:flex-start}
+    .task-symbol{flex:0 0 42px;height:42px;border-radius:14px;background:var(--sage-2);display:grid;place-items:center;font-size:19px}
+    .task-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .notice{border-left:3px solid var(--gold);padding:13px 16px;background:#faf5e9;border-radius:0 13px 13px 0;color:#6d685a;font-size:12px;line-height:1.7}
+    footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#8a958e;font-size:10px}
+
+    .menu-card{appearance:none;text-align:left;width:100%;font-family:inherit;display:flex;flex-direction:column;align-items:flex-start;min-height:190px;transition:transform .2s,box-shadow .2s}
+    .menu-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .menu-card-title{font-weight:800;color:var(--forest);font-size:14px}
+    .menu-card-desc{font-size:11px;color:var(--muted);line-height:1.65;margin-top:7px}
+    .menu-card .card-link{margin-top:auto;padding-top:15px}
+    .page-navigation{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+    .mpi-viewer{display:none;animation:fade .3s ease}
+    .mpi-viewer.active{display:block}
+    .mpi-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+    .mpi-viewer-title{font-family:"Poppins",sans-serif;color:var(--forest);font-size:clamp(20px,3vw,28px);font-weight:700;margin:0}
+    .mpi-back-btn{border:0;border-radius:999px;background:var(--forest);color:#fffdf4;padding:11px 17px;font-size:12px;font-weight:800}
+    .mpi-frame-wrap{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:var(--shadow)}
+    .mpi-frame{display:block;width:100%;height:78vh;min-height:580px;border:0;background:#fff}
+    .mpi-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 2px 0}
+
+    .asesmen-action-card{appearance:none;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%;}
+    .asesmen-action-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+    .asesmen-card-title{display:block;color:var(--forest);font-size:15px;font-weight:800;margin:0 0 8px}
+    .asesmen-card-desc{display:block;color:var(--muted);font-size:12px;line-height:1.65}
+    .asesmen-action-card .card-link{display:block;margin-top:14px;color:var(--forest-2);font-size:11px;font-weight:800}
+    .evaluasi-view{margin-top:8px}
+    .evaluasi-view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+    .evaluasi-view-head h2{margin:9px 0 8px}
+    .evaluasi-view-head .lead{margin-bottom:0}
+    .evaluasi-back-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--forest);border-radius:999px;padding:12px 18px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px #233b2d0a}
+    .evaluasi-back-btn:hover{background:var(--sage-2);border-color:var(--gold)}
+    .evaluasi-frame-wrap{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+    .evaluasi-frame{display:block;width:100%;height:82vh;min-height:650px;border:0;background:#fff}
+    @media(max-width:680px){.evaluasi-frame-wrap{border-radius:15px}.evaluasi-frame{height:78vh;min-height:600px}.evaluasi-view-head{align-items:flex-start}.evaluasi-back-btn{padding:10px 14px}}
+    .converter-panel{margin-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+    .converter-frame{display:block;width:100%;height:780px;min-height:560px;border:0;background:#fff}
+    .converter-tip{margin:12px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+    @media(max-width:680px){.converter-frame{height:820px;min-height:620px}.converter-panel{border-radius:16px}}
+
+    .comment-panel{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 5px 20px #233b2d08}
+    .comment-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+    .comment-panel-title{margin:0;color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:600}
+    .comment-panel-note{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+    .comment-frame{display:block;width:100%;height:420px;min-height:0;border:0;border-radius:14px;background:#f5f7f6;transition:height .15s ease}
+    @media(max-width:680px){.comment-panel{padding:12px;margin-top:22px;border-radius:17px}.comment-panel-title{font-size:19px}.comment-frame{height:420px}}
+    @media(max-width:680px){.mpi-frame{height:76vh;min-height:520px}.mpi-viewer-head{align-items:flex-start}.mpi-back-btn{padding:10px 13px;font-size:11px}}
+
+    .page-nav-btn{border:1px solid var(--line);background:var(--paper);color:var(--forest);border-radius:999px;padding:11px 16px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:8px;max-width:48%}
+    .page-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+    .page-nav-label{font-size:10px;color:var(--muted);text-align:center}
+    @media(max-width:900px){.layout{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding-left:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){
+      .topbar{height:64px;padding:0 16px}.brand-mark{width:38px;height:38px}.brand-name{font-size:14px}.top-actions .pill{display:none}.menu-toggle{display:block}
+      .layout{display:block;min-height:calc(100vh - 64px)}
+      .sidebar{display:none;position:fixed;z-index:30;top:64px;left:0;right:0;bottom:0;overflow:auto;padding:20px 18px;background:#f8f7ee;border-right:0;box-shadow:0 18px 30px #1b382c20}
+      .sidebar.open{display:block}
+      main{padding:22px 16px 42px}
+      .hero{min-height:320px;padding:26px 22px;align-items:flex-start}
+      .hero-art{right:-10px;bottom:-5px;font-size:120px}
+      .grid{grid-template-columns:1fr 1fr;gap:10px}.home-menu-grid{grid-template-columns:1fr 1fr}.menu-card{min-height:175px}.page-navigation{margin-top:24px}.page-nav-btn{padding:10px 12px;font-size:10px}
+      .card{padding:16px;border-radius:18px}
+      .card-icon{width:38px;height:38px;margin-bottom:12px}
+      .card h3{font-size:13px}.card p{font-size:11px}
+      .section-head{margin-top:30px}
+      .two-col,.lesson-grid{grid-template-columns:1fr}
+      .welcome-strip{align-items:flex-start}
+      footer{flex-direction:column}
+    }
+    @media(max-width:390px){.grid{grid-template-columns:1fr}.hero h1{font-size:35px}}
+
+    /* Béwara nganggo témplat ilustrasi Sunda */
+    /* Béwara Premium Sundanese Editorial — tanpa gambar latar */
+    .bewara-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 24px}
+    .bewara-filters{display:flex;gap:8px;flex-wrap:wrap}
+    .bewara-filter{border:1px solid #dfe5dc;background:#fff;color:#526158;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:800;transition:.18s ease}
+    .bewara-filter:hover{border-color:var(--forest);color:var(--forest)}
+    .bewara-filter.active{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 4px 12px #1d49331c}
+    .bewara-refresh{border:1px solid #d8e2d8;background:#edf3eb;color:var(--forest);border-radius:999px;padding:10px 15px;font-size:12px;font-weight:850}
+    .bewara-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+    .bewara-card{--accent:#7650a8;--deep:#503477;--soft:#f2eafa;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:440px;padding:25px 26px 23px;border:1px solid #e5dfd2;border-radius:25px;background:linear-gradient(145deg,#fffefa 0%,#fff 62%,var(--soft) 145%);box-shadow:0 12px 30px rgba(35,54,42,.08),0 2px 6px rgba(35,54,42,.035);transition:transform .2s ease,box-shadow .2s ease}
+    .bewara-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(35,54,42,.13)}
+    .bewara-card:before{content:"";position:absolute;z-index:-1;right:-74px;top:-105px;width:245px;height:245px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:50%;box-shadow:0 0 0 13px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 28px color-mix(in srgb,var(--accent) 3%,transparent)}
+    .bewara-card:after{content:"ᮞ";position:absolute;z-index:-1;right:23px;bottom:12px;font-family:serif;font-size:104px;line-height:1;color:var(--accent);opacity:.055;transform:rotate(-8deg);pointer-events:none}
+    .bewara-card.kategori-penting{--accent:#bd3f42;--deep:#8d292e;--soft:#fae9e7}
+    .bewara-card.kategori-kagiatan{--accent:#2879a9;--deep:#185779;--soft:#e8f2f8}
+    .bewara-card.kategori-akademik{--accent:#397d50;--deep:#245c38;--soft:#eaf3e9}
+    .bewara-card.kategori-informasi{--accent:#7650a8;--deep:#503477;--soft:#f1eafa}
+    .bewara-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .bewara-category{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 18%,white);color:var(--deep);font-size:11px;line-height:1;font-weight:900;letter-spacing:.075em;text-transform:uppercase}
+    .bewara-category:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+    .bewara-date{font-size:10px;color:#778078;font-weight:800;letter-spacing:.045em;text-align:right;white-space:nowrap}
+    .bewara-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:116px;margin-bottom:21px;padding:19px 22px;border-radius:19px;overflow:hidden;background:linear-gradient(115deg,var(--soft),#fffdf8 82%);border:1px solid color-mix(in srgb,var(--accent) 15%,white)}
+    .bewara-hero:after{content:"";position:absolute;right:-34px;bottom:-65px;width:190px;height:130px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:50%;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 22px color-mix(in srgb,var(--accent) 3%,transparent)}
+    .bewara-hero-copy{position:relative;z-index:1;min-width:0}
+    .bewara-kicker{display:block;margin-bottom:5px;color:var(--deep);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .bewara-hero-title{margin:0;color:var(--deep);font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,2.1vw,27px);font-weight:700;line-height:1.2}
+    .bewara-emblem{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;border-radius:20px;background:#fffefa;border:1px solid color-mix(in srgb,var(--accent) 17%,white);box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-size:31px;font-weight:800}
+    .bewara-emblem.event{font-size:29px}
+    .bewara-copy{margin:0 0 17px}
+    .bewara-card h3{margin:0 0 9px;color:#183f35;font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,2vw,27px);font-weight:800;line-height:1.24;letter-spacing:-.02em}
+    .bewara-card p{margin:0;color:#46574d;font-size:14px;font-weight:550;line-height:1.75;overflow-wrap:anywhere}
+    .bewara-divider{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:#b58a36}
+    .bewara-divider:before,.bewara-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c69a43)}
+    .bewara-divider:after{background:linear-gradient(90deg,#c69a43,transparent)}
+    .bewara-divider span{font-size:17px;line-height:1}
+    .bewara-details{display:grid;gap:11px;margin:0 0 17px}
+    .bewara-detail{display:grid;grid-template-columns:23px 91px minmax(0,1fr);align-items:start;column-gap:9px;color:#43554b;font-size:12px;line-height:1.55}
+    .bewara-detail .bewara-icon{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:7px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:900}
+    .bewara-detail b{color:#234638;font-weight:850}
+    .bewara-detail .bewara-value{min-width:0;font-weight:550;overflow-wrap:anywhere}
+    .bewara-foot{margin-top:auto;padding:12px 15px;border:1px solid color-mix(in srgb,var(--accent) 16%,white);border-left:4px solid var(--accent);border-radius:12px;background:linear-gradient(100deg,var(--soft),#fffdfb);color:var(--deep);font-size:12px;font-weight:750;line-height:1.6;overflow-wrap:anywhere}
+    .bewara-state{padding:26px;border-radius:18px;background:#f7f5eb;color:var(--muted);font-size:13px;line-height:1.7;text-align:center;grid-column:1/-1}
+    .bewara-state.error{background:#fbefed;color:#9a4540}
+    @media(max-width:900px){.bewara-grid{grid-template-columns:1fr}.bewara-card{max-width:700px;width:100%;margin-inline:auto}}
+    @media(max-width:520px){.bewara-card{min-height:0;padding:19px 17px 17px;border-radius:21px}.bewara-top{margin-bottom:14px}.bewara-hero{min-height:96px;padding:15px 16px;margin-bottom:17px}.bewara-emblem{flex-basis:56px;width:56px;height:56px;border-radius:17px;font-size:26px}.bewara-card h3{font-size:22px}.bewara-card p{font-size:13px}.bewara-detail{grid-template-columns:22px 82px minmax(0,1fr);font-size:11.5px;column-gap:7px}.bewara-foot{font-size:11.5px}.bewara-date{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){.bewara-card,.bewara-filter{transition:none}}
+
+
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kelas Basa Sunda - Leuit" onclick="showPage('leuit');return false">
+      <img class="brand-mark brand-photo" src="data:image/webp;base64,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" alt="Poto profil Kelas Basa Sunda">
+      <span><span class="brand-name">Kelas Basa Sunda</span><span class="brand-sub">Ruang diajar basa jeung budaya</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="pill">Taun Ajaran 2026/2027</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label">Daftar Kaca</div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav-btn active" data-page="leuit" onclick="showPage('leuit')"><span class="nav-icon">⌂</span>Leuit</button>
+        <button class="nav-btn" data-page="panganteur" onclick="showPage('panganteur')"><span class="nav-icon">✧</span>Panganteur</button>
+        <button class="nav-btn" data-page="materi" onclick="showPage('materi')"><span class="nav-icon">▤</span>Matéri</button>
+        <button class="nav-btn" data-page="pancen" onclick="showPage('pancen')"><span class="nav-icon">✎</span>Pancén</button>
+        <button class="nav-btn" data-page="asesmen" onclick="showPage('asesmen')"><span class="nav-icon">◈</span>Asesmen</button>
+        <button class="nav-btn" data-page="bewara" onclick="showPage('bewara')"><span class="nav-icon">♧</span>Béwara</button>
+        <button class="nav-btn" data-page="konverter" onclick="showPage('konverter')"><span class="nav-icon">ᮃ</span>Konvérter Aksara Sunda</button>
+      </nav>
+      <div class="side-note">
+        <strong>“Ngarumat basa, ngariksa budaya.”</strong>
+        <p>Basa éta cicirén bangsa. Leungit basana, leungit bangsana.</p>
+      </div>
+    </aside>
+
+    <main>
+      <section class="page active" id="page-leuit">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Wilujeng sumping</span>
+            <h1>Ngamumulé Basa,<br>Ngamumulé Budaya.</h1>
+            <p class="lead">Wilujeng sumping di Kelas Basa Sunda. Ieu rohang diajar pikeun mikanyaho basa, sastra, jeung budaya Sunda kalawan cara anu pikaresepeun.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">ᮞᮥᮔ᮪ᮓ</div>
+        </div>
+
+        <div class="section-head">
+          <div><span class="eyebrow">Rohang diajar</span><h2>Hayu ngamimitian!</h2></div>
+          <p>Pilih bagian anu rék dibuka.</p>
+        </div>
+        <div class="grid home-menu-grid">
+          <button class="card menu-card" onclick="showPage('panganteur')"><span class="card-icon tone-blue">✧</span><span class="menu-card-title">Panganteur</span><span class="menu-card-desc">Tujuan jeung pituduh ngagunakeun rohang diajar.</span><span class="card-link">Buka panganteur →</span></button>
+          <button class="card menu-card" onclick="showPage('materi')"><span class="card-icon tone-green">📚</span><span class="menu-card-title">Matéri</span><span class="menu-card-desc">Matéri Basa Sunda kelas VII, VIII, jeung IX.</span><span class="card-link">Buka matéri →</span></button>
+          <button class="card menu-card" onclick="showPage('pancen')"><span class="card-icon tone-gold">✍️</span><span class="menu-card-title">Pancén</span><span class="menu-card-desc">Tugas jeung kagiatan diajar mandiri.</span><span class="card-link">Tingali pancén →</span></button>
+          <button class="card menu-card" onclick="showPage('asesmen')"><span class="card-icon tone-rose">🧩</span><span class="menu-card-title">Asesmen</span><span class="menu-card-desc">Latihan, évaluasi, jeung réfléksi pangajaran.</span><span class="card-link">Buka asesmen →</span></button>
+          <button class="card menu-card" onclick="showPage('bewara')"><span class="card-icon tone-blue">🔔</span><span class="menu-card-title">Béwara</span><span class="menu-card-desc">Informasi jeung béwara kagiatan pangajaran.</span><span class="card-link">Baca béwara →</span></button>
+          <button class="card menu-card" onclick="showPage('konverter')"><span class="card-icon tone-green">ᮃ</span><span class="menu-card-title">Konvérter Aksara Sunda</span><span class="menu-card-desc">Pakakas pikeun ngarobah tulisan Latin jeung Aksara Sunda.</span><span class="card-link">Buka konverter →</span></button>
+        </div>
+        <div class="welcome-strip"><div><strong>Nyiar élmu:</strong><br><span>tina daluang | tina luang | ti papada urang</span></div></div>
+      </section>
+
+      <section class="page" id="page-panganteur">
+        <span class="eyebrow">Mimitian ti dieu</span><h1>Panganteur</h1>
+        <p class="lead">Wilujeng diajar di Kelas Basa Sunda. Baca heula pituduhna sangkan nyaho kana eusi jeung cara ngagunakeun ieu rohang diajar.</p>
+        <div class="two-col">
+          <div class="content-panel">
+            <h2>Tujuan Pangajaran</h2>
+            <p class="lead">Ngaliwatan pangajaran Basa Sunda, murid dipiharep mampuh ngagunakeun basa Sunda, mikanyaho karya sastra, sarta ngariksa ajén-inajén budaya lokal.</p>
+            <div class="info-list">
+              <div class="info-row"><span>01</span><div><b>Komunikasi</b><p>Ngagunakeun basa Sunda luyu jeung kontéks komunikasi.</p></div></div>
+              <div class="info-row"><span>02</span><div><b>Aprésiasi</b><p>Mikanyaho jeung ngaaprésiasi sastra Sunda dina rupa-rupa wangun.</p></div></div>
+              <div class="info-row"><span>03</span><div><b>Budaya</b><p>Ngajénan jeung ngamumulé budaya Sunda di lingkungan sabudeureun.</p></div></div>
+            </div>
+          </div>
+          <div class="content-panel">
+            <h2>Kumaha cara ngagunakeunana?</h2>
+            <div class="info-list">
+              <div class="info-row"><span>📖</span><div><b>1. Buka Matéri</b><p>Pilih tingkat kelas, laju pilih matéri anu keur diajarkeun.</p></div></div>
+              <div class="info-row"><span>✍️</span><div><b>2. Pigawé Pancén</b><p>Baca paréntah pancén ti guru laju pigawé kalawan taliti.</p></div></div>
+              <div class="info-row"><span>🧩</span><div><b>3. Turutan Asesmen</b><p>Asup kana latihan atawa évaluasi lamun geus meunang pituduh ti guru.</p></div></div>
+              <div class="info-row"><span>🔔</span><div><b>4. Pariksa Béwara</b><p>Ulah poho maca informasi jeung béwara panganyarna.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-materi">
+        <span class="eyebrow">Pustaka pangajaran</span><h1>Matéri</h1>
+        <p class="lead">Pilih kelas pikeun ningali daptar matéri pangajaran Basa Sunda.</p>
+        <div class="class-tabs" role="tablist" aria-label="Pilih kelas">
+          <button class="tab active" data-class="7" onclick="showClass('7')">Kelas VII</button>
+          <button class="tab" data-class="8" onclick="showClass('8')">Kelas VIII</button>
+          <button class="tab" data-class="9" onclick="showClass('9')">Kelas IX</button>
+        </div>
+        <div id="lessonList" class="lesson-grid"></div>
+        <p class="notice" style="margin-top:18px">Catetan: daptar matéri mangrupa struktur awal. Eusi, urutan, jeung tautan unggal matéri bisa disaluyukeun jeung perangkat pangajaran anu dipaké.</p>
+      </section>
+
+      <section class="page" id="page-pancen">
+        <span class="eyebrow">Kagiatan mandiri</span><h1>Pancén</h1>
+        <p class="lead">Ieu rohangan pikeun ningali pancén jeung paréntah kagiatan diajar.</p>
+        <div class="content-panel">
+          <div class="task-card"><div class="task-symbol">✎</div><div><h3>Pancén ti Guru</h3><p>Informasi pancén bakal dipidangkeun di dieu. Murid bisa maca paréntah, nengetan wates waktu, jeung muka tautan pikeun ngumpulkeun pancén lamun geus disadiakeun.</p></div></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+          <div class="empty-note">Can aya pancén anu dipidangkeun. Mangga pariksa deui bagian Bewara atawa tuturkeun arahan ti guru.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-asesmen">
+        <div id="asesmenHome">
+          <span class="eyebrow">Uji kamampuh</span><h1>Asesmen</h1>
+          <p class="lead">Asesmen mangrupa bagian tina prosés diajar pikeun mikanyaho kamajuan jeung pamahaman kana materi.</p>
+          <div class="grid">
+            <article class="card"><div class="card-icon tone-green">📝</div><h3>Latihan</h3><p>Latihan singget pikeun nguatkeun pamahaman kana matéri.</p></article>
+            <button class="card asesmen-action-card" type="button" onclick="openEvaluasi()"><span class="card-icon tone-blue">🎯</span><span class="asesmen-card-title">Evaluasi</span><span class="asesmen-card-desc">Muka kuis pikeun ngukur kahontalna tujuan pangajaran.</span><span class="card-link">Mimitian évaluasi →</span></button>
+            <article class="card"><div class="card-icon tone-gold">📊</div><h3>Réfléksi</h3><p>Nilik deui hal anu geus kaharti jeung anu masih kudu dilatih.</p></article>
+          </div>
+        </div>
+        <div class="evaluasi-view" id="evaluasiView" hidden>
+          <div class="evaluasi-view-head">
+            <div><span class="eyebrow">Asesmen Basa Sunda</span><h2>Kuis Evaluasi</h2><p class="lead">Pigawé kuis kalayan taliti. Tengetan pituduh anu aya dina aplikasi.</p></div>
+            <button class="evaluasi-back-btn" type="button" onclick="backToAsesmen()">← Balik ka Asesmen</button>
+          </div>
+          <div class="evaluasi-frame-wrap">
+            <iframe class="evaluasi-frame" id="evaluasiFrame" title="Kuis Evaluasi Basa Sunda" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-bewara">
+        <span class="eyebrow">Informasi kelas</span><h1>Béwara</h1>
+        <p class="lead">Baca béwara, jadwal, jeung informasi pangajaran Basa Sunda. Béwara anu dipintonkeun di dieu nyaéta béwara anu geus disatujuan ku admin.</p>
+        <div class="bewara-toolbar">
+          <div class="bewara-filters" role="group" aria-label="Saring béwara">
+            <button class="bewara-filter active" data-filter="SADAYA" onclick="filterBewara('SADAYA')">Sadaya</button>
+            <button class="bewara-filter" data-filter="PENTING" onclick="filterBewara('PENTING')">Penting</button>
+            <button class="bewara-filter" data-filter="KAGIATAN" onclick="filterBewara('KAGIATAN')">Kagiatan</button>
+            <button class="bewara-filter" data-filter="AKADEMIK" onclick="filterBewara('AKADEMIK')">Akademik</button>
+            <button class="bewara-filter" data-filter="INFORMASI" onclick="filterBewara('INFORMASI')">Informasi</button>
+          </div>
+          <button class="bewara-refresh" onclick="loadBewara(true)">↻ Apdet béwara</button>
+        </div>
+        <div id="bewaraGrid" class="bewara-grid" aria-live="polite">
+          <div class="bewara-state">Nuju ngamuat béwara…</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-konverter">
+        <span class="eyebrow">Pakakas digital</span>
+        <h1>Konvérter Aksara Sunda</h1>
+        <p class="lead">Paké konvérter pikeun ngarobah tulisan. Eusi konvérter dimuat langsung tina aplikasi anu geus aya.</p>
+        <div class="converter-panel">
+          <iframe class="converter-frame" id="converterFrame"
+            title="Konvérter Aksara Sunda"
+            src="https://script.google.com/macros/s/AKfycbzilm6TFMOBQqBHaF8HV_UadvlB1QqpAJ4H06IaWfl9eOgh0eR_-kh0oSKaFZG5FVaC/exec"
+            loading="lazy" allow="clipboard-read; clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+
+      <section class="mpi-viewer" id="mpiViewer" aria-label="Média Pembelajaran Interaktif">
+        <div class="mpi-viewer-head">
+          <div>
+            <span class="eyebrow">Média pembelajaran interaktif</span>
+            <h2 class="mpi-viewer-title" id="mpiViewerTitle">MPI</h2>
+          </div>
+          <button class="mpi-back-btn" onclick="backToMateri()">← Balik kana Matéri</button>
+        </div>
+        <div class="mpi-frame-wrap">
+          <iframe class="mpi-frame" id="mpiFrame" title="Média Pembelajaran Interaktif" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="mpi-hint">Lamun média geus réngsé dibuka, paké tombol “Balik kana Matéri”.</p>
+        <div class="comment-panel" id="mpiCommentPanel">
+          <div class="comment-panel-head">
+            <div>
+              <h3 class="comment-panel-title">💬 Rohang Diskusi MPI</h3>
+              <p class="comment-panel-note">Tulis pananya atawa koméntar ngeunaan média pangajaran ieu.</p>
+            </div>
+          </div>
+          <iframe class="comment-frame" id="mpiCommentFrame" title="Komentar média pangajaran" loading="lazy"></iframe>
+        </div>
+      </section>
+      <footer><span>© 2026 Kelas Basa Sunda</span><span>Ngamumulé basa, ngariksa budaya.</span></footer>
+    </main>
+  </div>
+</div>
+<script>
+  // Terima ukuran aktual dari iframe komentar agar tidak menyisakan ruang kosong.
+  window.addEventListener('message', function(event){
+    const frames = document.querySelectorAll('.comment-frame');
+    frames.forEach(function(frame){
+      if(event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if(!data || data.type !== 'KBS_COMMENT_HEIGHT') return;
+      const height = Number(data.height);
+      if(Number.isFinite(height) && height > 0){
+        frame.style.height = Math.max(300, Math.ceil(height)) + 'px';
+      }
+    });
+  });
+
+  const pages = ['leuit','panganteur','materi','pancen','asesmen','bewara','konverter'];
+  const pageNames = {leuit:'Leuit',panganteur:'Panganteur',materi:'Materi',pancen:'Pancén',asesmen:'Asesmen',bewara:'Bewara',konverter:'Konvérter Aksara Sunda'};
+
+
+  const EVALUASI_WEB_APP = 'https://script.google.com/macros/s/AKfycbx4GzwYGpOiCTMIHZSFFRxezirSq6Y4FU5KebHDvBNZiyerJNtAqlrfxvcEL_rN25HM6Q/exec';
+  let evaluasiLoaded = false;
+
+  function openEvaluasi(updateAddress=true){
+    const home=document.getElementById('asesmenHome');
+    const view=document.getElementById('evaluasiView');
+    const frame=document.getElementById('evaluasiFrame');
+    if(!home || !view || !frame) return;
+    // Pastikeun kaca utama Asesmen aktip saméméh mintonkeun évaluasi.
+    document.getElementById('mpiViewer').classList.remove('active');
+    pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p==='asesmen'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='asesmen'));
+    document.querySelector('footer').style.display='';
+    home.hidden=true;
+    view.hidden=false;
+    if(!evaluasiLoaded){
+      frame.src=EVALUASI_WEB_APP;
+      evaluasiLoaded=true;
+    }
+    // Subhalaman évaluasi disimpen dina alamat supaya teu leungit nalika refresh.
+    if(updateAddress && location.hash !== '#asesmen/evaluasi'){
+      history.pushState({page:'asesmen',subpage:'evaluasi'},'', '#asesmen/evaluasi');
+    }
+    document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function backToAsesmen(updateAddress=true){
+    const home=document.getElementById('asesmenHome');
+    const view=document.getElementById('evaluasiView');
+    if(!home || !view) return;
+    view.hidden=true;
+    home.hidden=false;
+    if(updateAddress && location.hash !== '#asesmen'){
+      history.pushState({page:'asesmen'},'', '#asesmen');
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  const COMMENT_WEB_APP = 'https://script.google.com/macros/s/AKfycby6z2SXu1lep8skaO1JfY2412oT4rGF1ESkCfC_xfd9obXTBcweFfb6lWnh0Yr_Llpy/exec';
+
+  const BEWARA_API = 'https://script.google.com/macros/s/AKfycbzFS9mnq68JBX8mumclYaAu_ots_ZPl7rGN21r0wJFgtFLyq4aBfSTFVHB0bauysHFTJQ/exec';
+  let bewaraData = [];
+  let bewaraFilter = 'SADAYA';
+  let bewaraLoaded = false;
+
+  function escapeHTML(value){
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+  }
+
+  function formatTanggal(value){
+    if(!value) return '';
+    const raw=String(value).trim();
+    let y,m,d;
+    let hit=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if(hit){y=+hit[1];m=+hit[2];d=+hit[3];}
+    else {
+      hit=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+      if(hit){d=+hit[1];m=+hit[2];y=+hit[3];}
+    }
+    if(y && m>=1 && m<=12 && d>=1 && d<=31){
+      const dt=new Date(y,m-1,d);
+      if(dt.getFullYear()===y && dt.getMonth()===m-1 && dt.getDate()===d)
+        return dt.toLocaleDateString('su-ID',{day:'numeric',month:'long',year:'numeric'});
+    }
+    return raw;
+  }
+
+  function kategoriClass(kategori){
+    const k=String(kategori||'INFORMASI').toUpperCase();
+    return ['PENTING','KAGIATAN','AKADEMIK','INFORMASI'].includes(k) ? k.toLowerCase() : 'informasi';
+  }
+
+  function renderBewara(){
+    const grid=document.getElementById('bewaraGrid');
+    if(!grid) return;
+    const rows=bewaraFilter==='SADAYA' ? bewaraData : bewaraData.filter(x=>String(x.kategori||'').toUpperCase()===bewaraFilter);
+    document.querySelectorAll('.bewara-filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===bewaraFilter));
+    if(!rows.length){
+      grid.innerHTML=`<div class="bewara-state">${bewaraData.length ? 'Can aya béwara dina kategori ieu.' : 'Can aya béwara anu dipedalkeun. Mangga pariksa deui engké.'}</div>`;
+      return;
+    }
+    grid.innerHTML=rows.map(item=>{
+      const kategori=String(item.kategori||'INFORMASI').toUpperCase();
+      const format=String(item.format||'PENGUMUMAN').toUpperCase();
+      const isEvent=format==='KAGIATAN';
+      const tanggalUtama=item.tanggal || item.tanggalKagiatan || '';
+      const simbol=isEvent?'✧':(kategori==='PENTING'?'!':kategori==='AKADEMIK'?'✎':kategori==='KAGIATAN'?'✦':'❖');
+      const detailRows=[];
+      if(tanggalUtama) detailRows.push(`<div class="bewara-detail"><span class="bewara-icon" aria-hidden="true">▦</span><b>Tanggal</b><span class="bewara-value">${escapeHTML(formatTanggal(tanggalUtama))}</span></div>`);
+      if(isEvent && item.waktu) detailRows.push(`<div class="bewara-detail"><span class="bewara-icon" aria-hidden="true">◷</span><b>Waktu</b><span class="bewara-value">${escapeHTML(item.waktu)}</span></div>`);
+      if(isEvent && item.tempat) detailRows.push(`<div class="bewara-detail"><span class="bewara-icon" aria-hidden="true">⌖</span><b>Tempat</b><span class="bewara-value">${escapeHTML(item.tempat)}</span></div>`);
+      if(item.katerangan) detailRows.push(`<div class="bewara-detail"><span class="bewara-icon" aria-hidden="true">✦</span><b>Katerangan</b><span class="bewara-value">${escapeHTML(item.katerangan)}</span></div>`);
+      return `<article class="bewara-card kategori-${kategoriClass(kategori)}" aria-label="Béwara ${escapeHTML(item.judul||'')}">
+        <div class="bewara-top">
+          <span class="bewara-category">${escapeHTML(kategori)}</span>
+          <span class="bewara-date">MEDAL · ${escapeHTML(formatTanggal(item.tanggalMedal))}</span>
+        </div>
+        <div class="bewara-hero">
+          <div class="bewara-hero-copy"><span class="bewara-kicker">Kelas Basa Sunda</span><h2 class="bewara-hero-title">${isEvent?'Wawaran Kagiatan':'Béwara Sunda'}</h2></div>
+          <div class="bewara-emblem ${isEvent?'event':''}" aria-hidden="true">${simbol}</div>
+        </div>
+        <div class="bewara-copy">
+          <h3>${escapeHTML(item.judul||'Béwara')}</h3>
+          <p>${escapeHTML(item.eusi||'')}</p>
+        </div>
+        <div class="bewara-divider" aria-hidden="true"><span>❖</span></div>
+        ${detailRows.length?`<div class="bewara-details">${detailRows.join('')}</div>`:''}
+        ${item.catetan?`<div class="bewara-foot">Catetan: ${escapeHTML(item.catetan)}</div>`:''}
+      </article>`;
+    }).join('');
+  }
+
+  function filterBewara(filter){
+    bewaraFilter=filter;
+    renderBewara();
+  }
+
+  async function loadBewara(force=false){
+    const grid=document.getElementById('bewaraGrid');
+    if(!grid) return;
+    if(bewaraLoaded && !force){renderBewara();return;}
+    grid.innerHTML='<div class="bewara-state">Nuju ngamuat béwara…</div>';
+    try{
+      const response=await fetch(BEWARA_API+'?action=published&_='+Date.now(),{cache:'no-store'});
+      if(!response.ok) throw new Error('Server API teu ngaréspon kalayan hadé.');
+      const result=await response.json();
+      if(!result || result.success!==true || !Array.isArray(result.data)) throw new Error('Waleran API teu luyu jeung format anu dipiharep.');
+      bewaraData=result.data;
+      bewaraLoaded=true;
+      renderBewara();
+    }catch(error){
+      console.error('Gagal ngamuat béwara:',error);
+      grid.innerHTML='<div class="bewara-state error">Béwara can bisa dimuat. Pariksa sambungan internét, tuluy pencét tombol “Apdet béwara”.</div>';
+    }
+  }
+
+
+  function buildCommentPanels(){
+    pages.forEach(page=>{
+      // Rohang diskusi henteu dipidangkeun dina halaman Leuit jeung Panganteur.
+      if(page === 'leuit' || page === 'panganteur' || page === 'konverter' || page === 'bewara') return;
+      const section=document.getElementById('page-'+page);
+      if(!section || section.querySelector('.comment-panel')) return;
+      const panel=document.createElement('div');
+      panel.className='comment-panel';
+      panel.innerHTML=`
+        <div class="comment-panel-head">
+          <div>
+            <h3 class="comment-panel-title">💬 Rohang Diskusi</h3>
+            <p class="comment-panel-note">Tulis pananya atawa koméntar ngeunaan kaca ${pageNames[page] || page} ieu.</p>
+          </div>
+        </div>
+        <iframe class="comment-frame" title="Komentar ${pageNames[page] || page}" loading="lazy"></iframe>`;
+      const frame=panel.querySelector('iframe');
+      frame.src=COMMENT_WEB_APP+'?halaman='+encodeURIComponent(pageNames[page] || page);
+      section.appendChild(panel);
+    });
+  }
+
+  function buildPageNavigation(){
+    pages.forEach((page,index)=>{
+      const section=document.getElementById('page-'+page);
+      if(section.querySelector('.page-navigation')) return;
+      const nav=document.createElement('div');
+      nav.className='page-navigation';
+      const prev=index>0 ? pages[index-1] : null;
+      const next=index<pages.length-1 ? pages[index+1] : null;
+      nav.innerHTML=`
+        <button class="page-nav-btn" ${prev ? `onclick="showPage('${prev}')"` : 'disabled'}>← Saméméhna</button>
+        <span class="page-nav-label">${index+1} / ${pages.length}<br>${pageNames[page]}</span>
+        <button class="page-nav-btn" ${next ? `onclick="showPage('${next}')"` : 'disabled'}>Saterusna →</button>`;
+      section.appendChild(nav);
+    });
+  }
+
+  function showPage(name, updateAddress=true){
+    if(!pages.includes(name)) name='leuit';
+    document.getElementById('mpiViewer').classList.remove('active');
+    document.getElementById('mpiFrame').src='about:blank';
+    document.querySelector('footer').style.display='';
+    pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===name));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+    // Lamun asup ka menu Asesmen biasa, mintonkeun deui kartu Asesmen.
+    if(name==='asesmen'){
+      document.getElementById('evaluasiView').hidden=true;
+      document.getElementById('asesmenHome').hidden=false;
+    }
+    if(updateAddress && location.hash !== '#'+name) history.pushState({page:name},'', '#'+name);
+    if(name==='bewara') loadBewara();
+    document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function openMpi(event,url,title){
+    if(event) event.preventDefault();
+    if(!url) return;
+    pages.forEach(p=>document.getElementById('page-'+p).classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='materi'));
+    document.getElementById('mpiViewerTitle').textContent=title || 'MPI';
+    document.getElementById('mpiFrame').src=url;
+    const mpiCommentFrame=document.getElementById('mpiCommentFrame');
+    if(mpiCommentFrame) mpiCommentFrame.src=COMMENT_WEB_APP+'?halaman='+encodeURIComponent('MPI - '+(title || 'MPI'));
+    document.getElementById('mpiViewer').classList.add('active');
+    document.querySelector('footer').style.display='none';
+    document.getElementById('sidebar').classList.remove('open');
+    const route='#mpi/'+encodeURIComponent(url)+'/'+encodeURIComponent(title || 'MPI');
+    if(location.hash!==route) history.pushState({mpi:true,url,title},'',route);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function backToMateri(){
+    showPage('materi');
+  }
+
+  function restoreRouteFromHash(){
+    const hash=location.hash || '';
+    if(hash.startsWith('#mpi/')){
+      const parts=hash.slice(5).split('/');
+      const url=decodeURIComponent(parts[0] || '');
+      const title=decodeURIComponent(parts.slice(1).join('/') || 'MPI');
+      if(url) openMpi(null,url,title);
+      else showPage('materi',false);
+      return;
+    }
+    // Pulihkeun subhalaman Evaluasi lamun browser di-refresh.
+    if(hash === '#asesmen/evaluasi'){
+      showPage('asesmen',false);
+      openEvaluasi(false);
+      return;
+    }
+    const page=hash.replace('#','');
+    showPage(pages.includes(page)?page:'leuit',false);
+  }
+
+  function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+
+  const lessons = {
+    7:[
+      ['Paguneman','Diajar cacahan dina kahirupan sapopoé.','Matéri'],
+      ['Kaulinan Barudak','Mikanyaho kaulinan tradisional jeung ajén-inajénna.','Matéri'],
+      ['Pupujian','Mikanyaho eusi, wangun, jeung rumpaka pupujian.','MPI','https://irmalsunda.github.io/mpi-pupujian/'],
+      ['Aksara Sunda','Diajar aksara ngalagena, rarangkén, jeung cara nulisna.','MPI','https://irmalsunda.github.io/mpi-aksara-sunda/'],
+      ['Iklan Layanan Masyarakat','Nengetan ciri jeung nyieun iklan layanan masarakat.','MPI','https://irmalsunda.github.io/mpi-iklanlayananmasarakat'],
+      ['Dongéng','Mikanyaho unsur jeung eusi dongéng Sunda.','Matéri'],
+      ['Sajak','Ngaaprésiasi jeung nyieun sajak Sunda.','Matéri']
+    ],
+    8:[
+      ['Rumpaka Kawih','Mikanyaho eusi jeung unsur rumpaka kawih.','Matéri'],
+      ['Warta','Diajar nyangkem jeung nepikeun informasi dina wangun warta.','Matéri'],
+      ['Sisindiran','Mikanyaho paparikan, rarakitan, jeung wawangsalan.','MPI','https://irmalsunda.github.io/mpi-sisindiran/'],
+      ['Pangjejer Acara','Diajar nyusun jeung nepikeun runtuyan acara.','Matéri'],
+      ['Artikel','Mikanyaho struktur jeung eusi artikel.','Matéri'],
+      ['Carpon','Ngaaprésiasi unsur intrinsik carita pondok.','Matéri']
+    ],
+    9:[
+      ['Biantara','Diajar nyusun jeung nepikeun biantara.','Matéri'],
+      ['Bahasan Kampung Adat','Mikanyaho kahirupan jeung budaya kampung adat.','MPI','https://irmalsunda.github.io/mpi-bahasan_kampungadat'],
+      ['Novel','Mikanyaho unsur jeung eusi novel Sunda.','MPI','https://irmalsunda.github.io/mpi-novel/'],
+      ['Guguritan','Mikanyaho wangun jeung aturan guguritan.','Matéri'],
+      ['Drama','Diajar unsur drama jeung prak-prakan mintonkeunana.','Matéri']
+    ]
+  };
+  function showClass(k){
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.class===k));
+    const list=document.getElementById('lessonList');
+    list.innerHTML=lessons[k].map((item,i)=>{
+      const link=item[3] ? `<a href="${item[3]}" data-title="${item[0]}" onclick="openMpi(event,this.href,this.dataset.title)">Buka média diajar ↗</a>` : `<a href="#" onclick="return false">Eusi matéri sayaga engké</a>`;
+      return `<article class="lesson"><div class="lesson-top"><span class="lesson-number">MATERI ${String(i+1).padStart(2,'0')}</span><span class="tag">${item[2]}</span></div><h3>${item[0]}</h3><p>${item[1]}</p>${link}</article>`;
+    }).join('');
+  }
+  buildCommentPanels();
+  buildPageNavigation();
+  showClass('7');
+  restoreRouteFromHash();
+  window.addEventListener('popstate',restoreRouteFromHash);
+  window.addEventListener('hashchange',restoreRouteFromHash);
+</script>
+</body>
+</html>

@@ -730,20 +730,36 @@
     chooseGame(game);
   }
 
-  // Delegasi dina document capture sangkan tombol tetep kabaca sanajan
-  // aya elemen/panel séjén dina jero iframe anu ngahalangan bubbling.
-  // Hiji jalur aksi pikeun mouse, touch, jeung pointer.
-  document.addEventListener("click", event => {
-    const button = event.target && event.target.closest
-      ? event.target.closest("#playAgain, #resultRanks, #resultHome")
-      : null;
-    if (!button) return;
+  // Fungsi dipasang dina window supaya bisa dipanggil langsung ku onclick HTML.
+  // Ieu henteu gumantung kana bubbling event atawa delegated listener.
+  window.__kaulinanResultHome = goHomeFromResult;
+  window.__kaulinanResultRanks = openRanksFromResult;
+  window.__kaulinanPlayAgain = replayFromResult;
 
-    event.preventDefault();
-    event.stopPropagation();
+  const playAgainButton = $("playAgain");
+  const resultRanksButton = $("resultRanks");
+  const resultHomeButton = $("resultHome");
 
-    if (button.id === "playAgain") replayFromResult();
-    else if (button.id === "resultRanks") openRanksFromResult();
-    else if (button.id === "resultHome") goHomeFromResult();
-  }, true);
+  if (playAgainButton) {
+    playAgainButton.type = "button";
+    playAgainButton.onclick = function(event) {
+      if (event) event.preventDefault();
+      replayFromResult();
+    };
+  }
+  if (resultRanksButton) {
+    resultRanksButton.type = "button";
+    resultRanksButton.onclick = function(event) {
+      if (event) event.preventDefault();
+      openRanksFromResult();
+    };
+  }
+  if (resultHomeButton) {
+    resultHomeButton.type = "button";
+    resultHomeButton.onclick = function(event) {
+      if (event) event.preventDefault();
+      goHomeFromResult();
+    };
+  }
+
 })();

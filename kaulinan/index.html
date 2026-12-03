@@ -145,18 +145,14 @@
       }
     }
   </style>
-  <style>
-    .shell { margin-top: 12px; }
-    #homeView .section-heading { margin-top: 12px; }
-    @media (max-width:760px) {
-      .shell { margin: 8px auto 24px; padding-inline: 12px; }
-      #homeView .section-heading { margin: 8px 0 16px; }
-    }
-  </style>
 </head>
 <body>
-<main class="shell">
-<section class="view active" id="homeView">
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink"><span class="brand-mark">ᮘ</span><span><b>KELAS BASA SUNDA</b><small>Rohangan Kaulinan</small></span></a>
+    <button class="nav-link" id="leaderboardNav">Papan Réngking</button>
+  </header>
+  <main class="shell">
+    <section class="view active" id="homeView">
       <div class="section-heading"><div><span class="eyebrow">PILIHAN KAULINAN</span><h2>Hayu urang ulin!</h2></div><p>Pilih kaulinan anu dipikaresep.</p></div>
       <div class="game-grid game-grid-three">
         <button class="game-card match-card" data-game="match"><span class="game-icon">↔</span><span class="game-number">01 / PASANGAN</span><strong>Nyocogkeun Kecap</strong><small>Pasangkeun opat kecap di kénca jeung opat hartina di katuhu. Pariksa sakaligus dina unggal babak.</small><span class="card-arrow">Mimitian →</span></button>
@@ -195,7 +191,7 @@
         <h2>Wilujeng!<br><em id="resultName">Pamaén</em></h2>
         <div class="result-score"><strong id="resultScore">0</strong><span>POIN</span></div>
         <p id="resultSummary"></p>
-        <div class="result-actions"><button class="btn btn-primary" id="playAgain">Ulin deui</button><button class="btn btn-outline" id="resultRanks">Papan réngking</button><button class="text-button" id="resultHome">Ka halaman utama</button></div>
+        <div class="result-actions"><button type="button" class="btn btn-primary" id="playAgain" onclick="window.__kaulinanPlayAgain && window.__kaulinanPlayAgain()">Ulin deui</button><button type="button" class="btn btn-outline" id="resultRanks" onclick="window.__kaulinanResultRanks && window.__kaulinanResultRanks()">Papan réngking</button><button type="button" class="text-button" id="resultHome" onclick="window.__kaulinanResultHome && window.__kaulinanResultHome()">Ka halaman utama</button></div>
       </div>
     </section>
 
@@ -205,7 +201,8 @@
       <div class="rank-card"><div class="rank-tabs"><button class="active" data-rank="match">Nyocogkeun Kecap</button><button data-rank="scramble">Susun Kecap</button><button data-rank="crossword">Tebak Kode Kecap</button></div><div id="rankRows"></div><p class="rank-note">Réngking kaulinan anu dipilih.</p></div>
     </section>
   </main>
-<script src="js/config.js"></script>
+  <footer><span>© Kelas Basa Sunda</span><span>Ngamumulé basa, ngaraketkeun budaya.</span></footer>
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

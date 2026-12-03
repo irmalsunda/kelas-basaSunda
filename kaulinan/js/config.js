@@ -1,6 +1,5 @@
-// Eusian ku URL Web App Google Apps Script lamun database geus siap.
-// Conto: https://script.google.com/macros/s/ID_DEPLOYMENT/exec
+// Konfigurasi API mandiri Kaulinan Basa Sunda.
 window.GAME_CONFIG = {
-  API_URL: "",
-  USE_LOCAL_LEADERBOARD: true
+  API_URL: "https://script.google.com/macros/s/AKfycbw6UTvSnr4CgHKEPOwyUE_l4HOXiGQFvo1aGSlowL2QhlrfVzV-T5zQSqaAsONV7p9B3g/exec",
+  USE_LOCAL_LEADERBOARD: false
 };

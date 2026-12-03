@@ -6,6 +6,145 @@
   <meta name="theme-color" content="#173d35">
   <title>Kaulinan Basa Sunda</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Header/hero dipadetkeun supaya eusi kaulinan leuwih deukeut jeung saimbang. */
+    .topbar {
+      min-height: 58px;
+      padding-block: 10px;
+    }
+    .shell {
+      padding-top: 12px;
+    }
+    .hero {
+      min-height: 0 !important;
+      height: auto !important;
+      padding: clamp(24px, 3.2vw, 42px) clamp(24px, 5.5vw, 76px) !important;
+      border-radius: 0 0 30px 30px;
+      align-items: center;
+    }
+    .hero-copy {
+      max-width: 590px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero .eyebrow {
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem) !important;
+      line-height: .98 !important;
+      margin: 4px 0 12px !important;
+    }
+    .hero p {
+      max-width: 510px;
+      margin: 0 0 18px !important;
+      line-height: 1.55;
+    }
+    .hero-tags {
+      margin-top: 14px !important;
+      gap: 8px;
+    }
+    .hero-art {
+      transform: scale(.78);
+      transform-origin: center right;
+      opacity: .82;
+    }
+    .view {
+      margin-top: 26px;
+    }
+    #setupView .section-heading {
+      margin-bottom: 18px;
+    }
+    .setup-card {
+      margin-top: 0;
+    }
+    @media (max-width: 700px) {
+      .topbar {
+        min-height: 52px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+      .brand b {
+        font-size: .88rem;
+      }
+      .brand small {
+        font-size: .72rem;
+      }
+      .nav-link {
+        font-size: .78rem;
+        padding: 8px 10px;
+      }
+      .shell {
+        padding: 8px 12px 24px;
+      }
+      .hero {
+        display: block !important;
+        min-height: 0 !important;
+        padding: 22px 20px 24px !important;
+        border-radius: 0 0 22px 22px;
+      }
+      .hero-copy {
+        max-width: 100%;
+      }
+      .hero h1 {
+        font-size: clamp(2.15rem, 10vw, 3.1rem) !important;
+        margin: 2px 0 9px !important;
+      }
+      .hero p {
+        font-size: .9rem;
+        margin-bottom: 12px !important;
+      }
+      .hero-tags {
+        margin-top: 12px !important;
+        flex-wrap: wrap;
+      }
+      .hero-art {
+        display: none !important;
+      }
+      .view {
+        margin-top: 18px;
+      }
+      .section-heading {
+        gap: 8px;
+      }
+      .section-heading h2 {
+        font-size: clamp(1.65rem, 7vw, 2.15rem);
+      }
+      .setup-card {
+        padding: 22px 18px;
+      }
+      .setup-row {
+        grid-template-columns: 1fr !important;
+      }
+      .setup-card input,
+      .setup-card select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .game-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .game-stats {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .play-card {
+        padding: 18px 14px;
+      }
+    }
+    @media (max-width: 380px) {
+      .brand-mark {
+        display: none;
+      }
+      .hero {
+        padding-inline: 16px !important;
+      }
+      .setup-card {
+        padding: 18px 14px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -26,10 +165,10 @@
 
     <section class="view active" id="homeView">
       <div class="section-heading"><div><span class="eyebrow">PILIHAN KAULINAN</span><h2>Hayu urang ulin!</h2></div><p>Pilih kaulinan anu dipikaresep.</p></div>
-      <div class="game-grid">
-        <button class="game-card match-card" data-game="match"><span class="game-icon">↔</span><span class="game-number">01 / PASANGAN</span><strong>Cocogkeun Kecap</strong><small>Pasangkeun kecap jeung hartina.</small><span class="card-arrow">Mimitian →</span></button>
-        <button class="game-card scramble-card" data-game="scramble"><span class="game-icon">Aa</span><span class="game-number">02 / KOSAKATA</span><strong>Susun Kecap</strong><small>Susun hurup jadi kecap anu bener.</small><span class="card-arrow">Mimitian →</span></button>
-        <button class="game-card cross-card" data-game="crossword"><span class="game-icon">▦</span><span class="game-number">03 / TANTANGAN</span><strong>Teka-Teki Silang</strong><small>Eusian kotak tina pituduhna.</small><span class="card-arrow">Mimitian →</span></button>
+      <div class="game-grid game-grid-three">
+        <button class="game-card match-card" data-game="match"><span class="game-icon">↔</span><span class="game-number">01 / PASANGAN</span><strong>Nyocogkeun Kecap</strong><small>Pasangkeun opat kecap di kénca jeung opat hartina di katuhu. Pariksa sakaligus dina unggal babak.</small><span class="card-arrow">Mimitian →</span></button>
+        <button class="game-card scramble-card" data-game="scramble"><span class="game-icon">Aa</span><span class="game-number">02 / SUSUN HURUP</span><strong>Susun Kecap</strong><small>Susun hurup-hurup anu diacak jadi kecap anu bener dumasar kana pituduh.</small><span class="card-arrow">Mimitian →</span></button>
+        <button class="game-card cross-card" data-game="crossword"><span class="game-icon">▦</span><span class="game-number">03 / KODE HURUP</span><strong>Tebak Kode Kecap</strong><small>Bongkar kode angka jadi hurup. Angka anu sarua nandakeun hurup anu sarua dina unggal soal.</small><span class="card-arrow">Mimitian →</span></button>
       </div>
       <div class="leader-preview"><div><span class="eyebrow">PAMAÉN PINUNJUL</span><h3>Papan Réngking</h3><p>Saha anu meunang skor pangluhurna?</p></div><button class="btn btn-outline" id="viewRanks">Tingali réngking →</button></div>
     </section>
@@ -39,14 +178,11 @@
       <div class="section-heading"><div><span class="eyebrow">SAMÉMÉH MAÉN</span><h2 id="setupTitle">Atur kaulinan</h2></div></div>
       <div class="setup-card">
         <label for="playerName">Ngaran pamaén <b>*</b></label>
-        <input id="playerName" maxlength="40" autocomplete="name" placeholder="Tulis ngaran atawa julukan..." required>
+        <input id="playerName" maxlength="40" autocomplete="name" placeholder="Tulis ngaran ..." required>
         <div class="setup-row">
-          <div><label for="classSelect">Tingkat kelas</label><select id="classSelect"><option value="VII">Kelas VII</option><option value="VIII">Kelas VIII</option><option value="IX">Kelas IX</option></select></div>
-          <div><label for="categorySelect">Kategori matéri</label><select id="categorySelect"><option value="Campuran">Campuran</option><option value="Kabasaan">Kabasaan</option><option value="Kasastraan">Kasastraan</option><option value="Kabudayaan">Kabudayaan</option></select></div>
+          <div><label for="classSelect">Kelas</label><select id="classSelect" required><option value="" selected disabled>Pilih kelas</option><option value="7A">7A</option><option value="7B">7B</option><option value="7C">7C</option><option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option><option value="9A">9A</option><option value="9B">9B</option><option value="9C">9C</option></select></div>
         </div>
-        <label for="difficultySelect">Tingkat kasulitan</label>
-        <select id="difficultySelect"><option value="Gampang">Gampang</option><option value="Sedeng">Sedeng</option><option value="Hésé">Hésé</option></select>
-        <p class="form-note">Ngaran wajib dieusian. Hasil kaulinan bakal diasupkeun kana papan réngking dina alat ieu. Sambungan Google Sheets bisa diaktipkeun dina konfigurasi.</p>
+        <p class="form-note">Asupkeun ngaran jeung pilih kelas. Hasil kaulinan bakal disimpen kana Google Sheets.</p>
         <button class="btn btn-primary full" id="startGame">Mimitian kaulinan →</button>
         <p class="error" id="setupError" role="alert"></p>
       </div>
@@ -72,8 +208,8 @@
 
     <section class="view" id="leaderboardView">
       <button class="back-link" id="rankBack">← Balik</button>
-      <div class="section-heading"><div><span class="eyebrow">SKOR PAMAIN</span><h2>Papan Réngking</h2></div><p>10 hasil pangluhurna dina alat ieu.</p></div>
-      <div class="rank-card"><div class="rank-tabs"><button class="active" data-rank="all">Kabéh kaulinan</button><button data-rank="match">Cocogkeun</button><button data-rank="scramble">Susun Kecap</button><button data-rank="crossword">TTS</button></div><div id="rankRows"></div><p class="rank-note">Ayeuna réngking disimpen dina browser ieu. Pikeun réngking babarengan sakabéh alat, sambungkeun Google Sheets dina js/config.js.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">SKOR PAMAÉN</span><h2>Papan Réngking</h2></div><p>10 hasil pangluhurna tina sakabéh pamaén.</p></div>
+      <div class="rank-card"><div class="rank-tabs"><button class="active" data-rank="match">Nyocogkeun Kecap</button><button data-rank="scramble">Susun Kecap</button><button data-rank="crossword">Tebak Kode Kecap</button></div><div id="rankRows"></div><p class="rank-note">Réngking kaulinan anu dipilih.</p></div>
     </section>
   </main>
   <footer><span>© Kelas Basa Sunda</span><span>Ngamumulé basa, ngaraketkeun budaya.</span></footer>

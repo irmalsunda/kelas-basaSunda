@@ -528,9 +528,25 @@
       try {
         // Sadaya jawaban dipariksa sakali. Jawaban salah ngan ditandaan beureum;
         // murid tetep bisa neruskeun, tapi teu bisa balik ka babak saméméhna.
-        const checks = await Promise.all(items.map(q =>
-          checkAnswer(q.id, codeAnswers[q.id] || '')
-        ));
+        // Hiji pamundut pikeun 10 soal sakaligus, sangkan henteu tabrakan
+        // jeung LockService dina Apps Script.
+        const batchPayload = {
+          game: 'TTS',
+          token: sessionToken,
+          idMurid: studentId,
+          answers: items.map(q => ({
+            id: q.id,
+            jawaban: codeAnswers[q.id] || ''
+          }))
+        };
+        const batchResult = await apiCall({
+          action: 'checkbatch',
+          payload: JSON.stringify(batchPayload)
+        });
+        const checkedById = Object.fromEntries(
+          (batchResult.results || []).map(item => [String(item.id), item])
+        );
+        const checks = items.map(q => checkedById[String(q.id)] || { bener: false });
         let correctCount = 0;
         let wrongCount = 0;
         let blankCount = 0;
@@ -696,11 +712,38 @@
     showRanks("match");
   };
   $("rankBack").onclick = () => show(previousView);
-  $("resultRanks").onclick = () => {
+  function goHomeFromResult() {
+    clearInterval(tick);
+    sessionToken = "";
+    currentResult = null;
+    ttsSubmitted = false;
+    show("homeView");
+  }
+
+  function openRanksFromResult() {
     previousView = "resultView";
     show("leaderboardView");
     showRanks(game);
-  };
-  $("resultHome").onclick = () => show("homeView");
-  $("playAgain").onclick = () => chooseGame(game);
+  }
+
+  function replayFromResult() {
+    chooseGame(game);
+  }
+
+  // Delegasi dina document capture sangkan tombol tetep kabaca sanajan
+  // aya elemen/panel séjén dina jero iframe anu ngahalangan bubbling.
+  // Hiji jalur aksi pikeun mouse, touch, jeung pointer.
+  document.addEventListener("click", event => {
+    const button = event.target && event.target.closest
+      ? event.target.closest("#playAgain, #resultRanks, #resultHome")
+      : null;
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (button.id === "playAgain") replayFromResult();
+    else if (button.id === "resultRanks") openRanksFromResult();
+    else if (button.id === "resultHome") goHomeFromResult();
+  }, true);
 })();

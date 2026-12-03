@@ -580,7 +580,7 @@
   function buildCommentPanels(){
     pages.forEach(page=>{
       // Rohang diskusi henteu dipidangkeun dina halaman Leuit jeung Panganteur.
-      if(page === 'leuit' || page === 'panganteur' || page === 'konverter' || page === 'bewara') return;
+      if(page === 'leuit' || page === 'panganteur' || page === 'konverter' || page === 'bewara' || page === 'kaulinan') return;
       const section=document.getElementById('page-'+page);
       if(!section || section.querySelector('.comment-panel')) return;
       const panel=document.createElement('div');

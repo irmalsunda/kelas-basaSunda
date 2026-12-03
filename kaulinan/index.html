@@ -144,6 +144,24 @@
         padding: 18px 14px;
       }
     }
+  
+    /* Integrasi ka Kelas Basa Sunda: nyumputkeun header/hero kaulinan anu dobel.
+       Elemen tetep aya dina DOM pikeun ngajaga ID jeung listener JavaScript. */
+    .topbar,
+    .hero {
+      display: none !important;
+    }
+
+    .shell {
+      padding-top: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        padding-top: 8px;
+      }
+    }
+
   </style>
 </head>
 <body>

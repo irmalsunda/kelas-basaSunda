@@ -528,31 +528,29 @@
       try {
         // Sadaya jawaban dipariksa sakali. Jawaban salah ngan ditandaan beureum;
         // murid tetep bisa neruskeun, tapi teu bisa balik ka babak saméméhna.
-        // Hiji pamundut pikeun 10 soal sakaligus, sangkan henteu tabrakan
-        // jeung LockService dina Apps Script.
-        const batchPayload = {
-          game: 'TTS',
-          token: sessionToken,
-          idMurid: studentId,
-          answers: items.map(q => ({
-            id: q.id,
-            jawaban: codeAnswers[q.id] || ''
-          }))
-        };
-        const batchResult = await apiCall({
-          action: 'checkbatch',
-          payload: JSON.stringify(batchPayload)
+        const batch = await apiCall({
+          action: "checkbatch",
+          payload: JSON.stringify({
+            game: "TTS",
+            token: sessionToken,
+            idMurid: studentId,
+            answers: items.map(q => ({
+              id: q.id,
+              jawaban: codeAnswers[q.id] || ''
+            }))
+          })
         });
-        const checkedById = Object.fromEntries(
-          (batchResult.results || []).map(item => [String(item.id), item])
-        );
-        const checks = items.map(q => checkedById[String(q.id)] || { bener: false });
+        const checksById = new Map((batch.results || []).map(result => [String(result.id), result]));
+        if (checksById.size !== perRound || items.some(q => !checksById.has(String(q.id)))) {
+          throw new Error("Hasil pamariksaan ti 10 soal henteu lengkep. Coba pariksa deui.");
+        }
         let correctCount = 0;
         let wrongCount = 0;
         let blankCount = 0;
         list.querySelectorAll('.code-question').forEach((card, i) => {
           const answer = String(codeAnswers[items[i].id] || '').trim();
-          const isCorrect = !!checks[i].bener;
+          const checked = checksById.get(String(items[i].id));
+          const isCorrect = !!(checked && checked.bener);
           if (isCorrect) correctCount++;
           else if (!answer) blankCount++;
           else wrongCount++;
@@ -712,54 +710,11 @@
     showRanks("match");
   };
   $("rankBack").onclick = () => show(previousView);
-  function goHomeFromResult() {
-    clearInterval(tick);
-    sessionToken = "";
-    currentResult = null;
-    ttsSubmitted = false;
-    show("homeView");
-  }
-
-  function openRanksFromResult() {
+  $("resultRanks").onclick = () => {
     previousView = "resultView";
     show("leaderboardView");
     showRanks(game);
-  }
-
-  function replayFromResult() {
-    chooseGame(game);
-  }
-
-  // Fungsi dipasang dina window supaya bisa dipanggil langsung ku onclick HTML.
-  // Ieu henteu gumantung kana bubbling event atawa delegated listener.
-  window.__kaulinanResultHome = goHomeFromResult;
-  window.__kaulinanResultRanks = openRanksFromResult;
-  window.__kaulinanPlayAgain = replayFromResult;
-
-  const playAgainButton = $("playAgain");
-  const resultRanksButton = $("resultRanks");
-  const resultHomeButton = $("resultHome");
-
-  if (playAgainButton) {
-    playAgainButton.type = "button";
-    playAgainButton.onclick = function(event) {
-      if (event) event.preventDefault();
-      replayFromResult();
-    };
-  }
-  if (resultRanksButton) {
-    resultRanksButton.type = "button";
-    resultRanksButton.onclick = function(event) {
-      if (event) event.preventDefault();
-      openRanksFromResult();
-    };
-  }
-  if (resultHomeButton) {
-    resultHomeButton.type = "button";
-    resultHomeButton.onclick = function(event) {
-      if (event) event.preventDefault();
-      goHomeFromResult();
-    };
-  }
-
+  };
+  $("resultHome").onclick = () => show("homeView");
+  $("playAgain").onclick = () => chooseGame(game);
 })();

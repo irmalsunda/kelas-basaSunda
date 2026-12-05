@@ -362,23 +362,34 @@ function apiQuestions_(params) {
   let publicQuestions;
 
   if (game === 'COCOK') {
-    // Harti dipisah tina soal. Konci jawaban disimpen di server
-    // minangka ID pilihan, lain teks hartina.
-    const pilihan = selected.map(function(row) {
-      return {
-        id: 'OPT-' + Utilities.getUuid(),
-        harti: String(row.HARTI || '')
-      };
-    });
-    publicQuestions = selected.map(function(row, index) {
-      const id = 'C-' + row._ROW;
-      answerKey[id] = pilihan[index].id;
-      return {
-        id: id,
-        kecap: String(row.KECAP || '')
-      };
-    });
-    var publicChoices = shuffle_(pilihan);
+    // Unggal babak boga opat soal jeung opat harti pasanganna.
+    // Pilihan diacak DI DALAM babak, ulah diacak sakaligus pikeun 20 soal,
+    // sabab frontend nembongkeun pilihan dumasar kana babak.
+    const choicesPerRound = [];
+    publicQuestions = [];
+
+    for (let round = 0; round < 5; round++) {
+      const roundRows = selected.slice(round * 4, (round + 1) * 4);
+      const roundChoices = roundRows.map(function(row) {
+        return {
+          id: 'OPT-' + Utilities.getUuid(),
+          harti: String(row.HARTI || '')
+        };
+      });
+
+      roundRows.forEach(function(row, index) {
+        const id = 'C-' + row._ROW;
+        answerKey[id] = roundChoices[index].id;
+        publicQuestions.push({
+          id: id,
+          kecap: String(row.KECAP || '')
+        });
+      });
+
+      // ID pilihan jeung jawabanKey tetep saluyu, ngan urutan tampilan diacak.
+      choicesPerRound.push(shuffle_(roundChoices));
+    }
+    var publicChoicesPerRound = choicesPerRound;
   } else {
     // ID bank kudu unik dina unggal tab SUSUN/TTS.
     const seen = {};
@@ -442,7 +453,7 @@ function apiQuestions_(params) {
   };
 
   if (game === 'COCOK') {
-    response.pilihan = publicChoices;
+    response.pilihanPerBabak = publicChoicesPerRound;
     response.babak = 5;
     response.soalPerBabak = 4;
     response.waktuPerBabak = 20;
